@@ -76,6 +76,40 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 4) sudo python3 Wifi-Hacking.py
 ```
 
+## Usage
+
+The toolkit is organised as the `wifi_hacking` Python package. You can launch
+it either way:
+
+```bash
+sudo python3 Wifi-Hacking.py        # backward-compatible launcher
+sudo python3 -m wifi_hacking        # run the package directly
+```
+
+Command-line options:
+
+```bash
+--version          show the version and exit
+--check            check that required tools are installed, then exit
+-m, --menu ID      run a single menu item (e.g. -m 12) then exit
+--log PATH         write the results log to PATH (default: results.log)
+--no-root-check    skip the root-privilege warning at startup
+```
+
+### Project layout
+
+```
+Wifi-Hacking.py          backward-compatible launcher (shim)
+wifi_hacking/
+    __init__.py          package metadata / version
+    config.py            colors, tool lists, paths, charset tables
+    ui.py                input/output helpers, dependency & log helpers
+    actions.py           one function per menu action
+    menu.py              menu dispatch table, banner, interactive loop
+    cli.py               argparse entry point
+    __main__.py          enables `python -m wifi_hacking`
+```
+
 ## Creator
 
 (Ankit Kanojiya) Hey, Dont Forget To say Thanks me :smile:
