@@ -5,6 +5,7 @@ import os
 import shlex
 import subprocess
 
+from . import config, report
 from .config import GREEN, RED, YELLOW, RESET, ROCKYOU, CHARSETS
 from .ui import (
     ask, ask_int, ask_nonempty, clear, ensure_tools, log_result, pause, run,
@@ -411,6 +412,51 @@ def scan_and_save():
     log_result("scan saved with prefix %s" % prefix)
     print(GREEN + "\n[+] Results saved as %s-01.csv (and similar)." % prefix
           + RESET)
+    pause()
+
+
+def show_scan_results():
+    """Parse an airodump-ng CSV dump and print APs sorted by signal."""
+    path = ask_nonempty(
+        "\nEnter the path of the airodump CSV (e.g. scan-01.csv): ")
+    if not os.path.exists(path):
+        print(RED + "[!] File not found: %s" % path + RESET)
+        pause()
+        return
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError as exc:
+        print(RED + "[!] Could not read file: %s" % exc + RESET)
+        pause()
+        return
+
+    aps = report.sort_by_power(report.parse_airodump_csv(text))
+    print()
+    print(report.format_ap_table(aps))
+    print(GREEN + "\n[+] %d access point(s) found." % len(aps) + RESET)
+    pause()
+
+
+def generate_report():
+    """Summarize results.log into a readable session report and save it."""
+    if not os.path.exists(config.LOG_FILE):
+        print(YELLOW + "[!] No results log yet at %s" % config.LOG_FILE + RESET)
+        pause()
+        return
+    with open(config.LOG_FILE, encoding="utf-8", errors="replace") as fh:
+        summary = report.summarize_log(fh.readlines())
+
+    text = report.format_report(summary)
+    print("\n" + text)
+
+    out = os.path.join(config.PROJECT_ROOT, "report.txt")
+    try:
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        print(GREEN + "\n[+] Report saved to %s" % out + RESET)
+    except OSError as exc:
+        print(RED + "[!] Could not save report: %s" % exc + RESET)
     pause()
 
 

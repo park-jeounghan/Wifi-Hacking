@@ -14,7 +14,79 @@ from unittest import mock
 # Make the package importable when tests are run from the project root.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from wifi_hacking import config, menu, ui, cli  # noqa: E402
+from wifi_hacking import config, menu, ui, cli, report  # noqa: E402
+
+
+SAMPLE_CSV = """\
+BSSID, First time seen, Last time seen, channel, Speed, Privacy, Cipher, Authentication, Power, # beacons, # IV, LAN IP, ID-length, ESSID, Key
+AA:BB:CC:DD:EE:01, 2024-01-01 00:00:00, 2024-01-01 00:01:00, 6, 130, WPA2, CCMP, PSK, -40, 100, 0, 0.0.0.0, 7, HomeNet,
+AA:BB:CC:DD:EE:02, 2024-01-01 00:00:00, 2024-01-01 00:01:00, 11, 130, WPA2, CCMP, PSK, -70, 50, 0, 0.0.0.0, 0, ,
+AA:BB:CC:DD:EE:03, 2024-01-01 00:00:00, 2024-01-01 00:01:00, 1, 130, OPN, , , -1, 10, 0, 0.0.0.0, 5, Guest,
+
+Station MAC, First time seen, Last time seen, Power, # packets, BSSID, Probed ESSIDs
+11:22:33:44:55:66, 2024-01-01 00:00:00, 2024-01-01 00:01:00, -50, 20, AA:BB:CC:DD:EE:01,
+"""
+
+
+class TestAirodumpCsv(unittest.TestCase):
+    def test_parses_only_access_points(self):
+        aps = report.parse_airodump_csv(SAMPLE_CSV)
+        self.assertEqual(len(aps), 3)
+        self.assertEqual(aps[0]["bssid"], "AA:BB:CC:DD:EE:01")
+        self.assertEqual(aps[0]["essid"], "HomeNet")
+        self.assertEqual(aps[0]["power"], -40)
+        self.assertEqual(aps[0]["channel"], "6")
+
+    def test_sort_by_power_strongest_first_unknown_last(self):
+        aps = report.sort_by_power(report.parse_airodump_csv(SAMPLE_CSV))
+        powers = [ap["power"] for ap in aps]
+        # -40 (strongest), -70, then -1 (unknown) pushed to the bottom.
+        self.assertEqual(powers, [-40, -70, -1])
+
+    def test_format_table_contains_essids(self):
+        aps = report.parse_airodump_csv(SAMPLE_CSV)
+        table = report.format_ap_table(aps)
+        self.assertIn("HomeNet", table)
+        self.assertIn("<hidden>", table)  # empty ESSID rendered as hidden
+
+    def test_empty_input(self):
+        self.assertEqual(report.parse_airodump_csv(""), [])
+        self.assertIn("no access points", report.format_ap_table([]))
+
+
+class TestLogSummary(unittest.TestCase):
+    LINES = [
+        "[2024-01-01 00:00:00] aircrack wordlist attempt on a.cap (wordlist w)",
+        "[2024-01-01 00:00:01] hashcat CRACKED b.cap -> secret123",
+        "[2024-01-01 00:00:02] Handshake verified OK in c.cap",
+        "[2024-01-01 00:00:03] Handshake MISSING in d.cap",
+        "[2024-01-01 00:00:04] PMKID capture to e.pcapng (bssid=all)",
+        "[2024-01-01 00:00:05] deauth on FF (client=broadcast, count=0)",
+        "[2024-01-01 00:00:06] scan saved with prefix scan",
+        "",
+    ]
+
+    def test_counts_each_category_once(self):
+        s = report.summarize_log(self.LINES)
+        c = s["counts"]
+        self.assertEqual(s["total"], 7)  # blank line ignored
+        self.assertEqual(c["crack_attempt"], 1)
+        self.assertEqual(c["cracked"], 1)
+        self.assertEqual(c["handshake_ok"], 1)
+        self.assertEqual(c["handshake_missing"], 1)
+        self.assertEqual(c["pmkid"], 1)
+        self.assertEqual(c["deauth"], 1)
+        self.assertEqual(c["scan"], 1)
+
+    def test_cracked_entries_collected(self):
+        s = report.summarize_log(self.LINES)
+        self.assertEqual(len(s["cracked"]), 1)
+        self.assertIn("secret123", s["cracked"][0])
+
+    def test_format_report_renders_numbers(self):
+        text = report.format_report(report.summarize_log(self.LINES))
+        self.assertIn("Passwords cracked    : 1", text)
+        self.assertIn("secret123", text)
 
 
 class TestCharsets(unittest.TestCase):
@@ -37,7 +109,7 @@ class TestCharsets(unittest.TestCase):
 
 class TestMenu(unittest.TestCase):
     def test_expected_ids_present(self):
-        for key in [str(i) for i in range(0, 17)]:
+        for key in [str(i) for i in range(0, 19)]:
             self.assertIn(key, menu.MENU)
 
     def test_all_actions_callable(self):

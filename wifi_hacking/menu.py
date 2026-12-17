@@ -25,6 +25,8 @@ MENU = {
     "14": actions.deauth_attack,
     "15": actions.pmkid_attack,
     "16": actions.scan_and_save,
+    "17": actions.show_scan_results,
+    "18": actions.generate_report,
     "0": actions.about,
 }
 
@@ -60,6 +62,8 @@ def banner(with_clear=True):
 (14) Deauth attack (monitor mode, bssid needed)
 (15) PMKID attack / capture (clientless; crack with menu 13)
 (16) Scan networks and save to CSV (monitor mode needed)
+(17) Show scan results (parse an airodump CSV, sorted by signal)
+(18) Generate session report (summarise results.log)
 
 (0)  About
 (00) Exit

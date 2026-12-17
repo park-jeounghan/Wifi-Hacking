@@ -112,3 +112,4 @@ results.log
 *.pcapng
 *.csv
 *.kismet.*
+report.txt

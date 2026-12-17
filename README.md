@@ -53,6 +53,10 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 
 16) Scan networks and save to CSV (monitor mode needed)
 
+17) Show scan results (parse an airodump CSV, sorted by signal)
+
+18) Generate session report (summarise results.log)
+
 0)  About
 
 00) Exit
@@ -112,6 +116,7 @@ wifi_hacking/
     ui.py                input/output helpers, dependency & log helpers
     actions.py           one function per menu action
     menu.py              menu dispatch table, banner, interactive loop
+    report.py            pure CSV/log parsing and report formatting
     cli.py               argparse entry point
     __main__.py          enables `python -m wifi_hacking`
 tests/
