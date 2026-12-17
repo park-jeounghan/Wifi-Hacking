@@ -102,3 +102,10 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Wifi-Hacking generated artifacts
+results.log
+*.hc22000
+*.cracked
+*.cap
+*.pcap

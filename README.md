@@ -21,28 +21,38 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 
 
 ```bash 
-1)Start monitor mode
+1)  Start monitor mode
 
-2)Stop monitor mode
+2)  Stop monitor mode
 
-3)Scan Networks   
+3)  Scan Networks
 
-4)Getting Handshake
+4)  Getting Handshake (monitor mode needed)
 
-5)Create wordlist
+5)  Install Wireless tools
 
-6)Install Wireless tools                  
+6)  Crack Handshake with rockyou.txt (handshake needed)
 
-7)WPS Networks attacks 
+7)  Crack Handshake with wordlist (handshake needed)
 
-8)Scan for WPS Networks
+8)  Crack Handshake without wordlist (handshake, essid needed)
 
-9)Crack Handshake with rockyou.txt
+9)  Create wordlist
 
-10)Crack Handshake with wordlist
+10) WPS Networks attacks (bssid, monitor mode needed)
 
-11)Crack Handshake without wordlist
+11) Scan for WPS Networks
+
+12) Verify handshake capture (checks a .cap for a valid handshake)
+
+13) Crack Handshake with hashcat / GPU (fast; handshake needed)
+
+0)  About
+
+00) Exit
 ```
+
+> Crack attempts and results are appended to `results.log`.
 
 ## Tested On :
 
