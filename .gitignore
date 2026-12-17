@@ -109,3 +109,6 @@ results.log
 *.cracked
 *.cap
 *.pcap
+*.pcapng
+*.csv
+*.kismet.*

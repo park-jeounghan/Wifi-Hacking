@@ -37,7 +37,7 @@ class TestCharsets(unittest.TestCase):
 
 class TestMenu(unittest.TestCase):
     def test_expected_ids_present(self):
-        for key in [str(i) for i in range(0, 14)]:
+        for key in [str(i) for i in range(0, 17)]:
             self.assertIn(key, menu.MENU)
 
     def test_all_actions_callable(self):

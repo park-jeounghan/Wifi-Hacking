@@ -22,6 +22,9 @@ MENU = {
     "11": actions.scan_wps,
     "12": actions.verify_handshake,
     "13": actions.crack_with_hashcat,
+    "14": actions.deauth_attack,
+    "15": actions.pmkid_attack,
+    "16": actions.scan_and_save,
     "0": actions.about,
 }
 
@@ -54,6 +57,9 @@ def banner(with_clear=True):
 (11) Scan for WPS Networks
 (12) Verify handshake capture (checks .cap for a valid handshake)
 (13) Crack Handshake with hashcat / GPU (fast; handshake needed)
+(14) Deauth attack (monitor mode, bssid needed)
+(15) PMKID attack / capture (clientless; crack with menu 13)
+(16) Scan networks and save to CSV (monitor mode needed)
 
 (0)  About
 (00) Exit

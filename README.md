@@ -47,6 +47,12 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 
 13) Crack Handshake with hashcat / GPU (fast; handshake needed)
 
+14) Deauth attack (monitor mode, bssid needed)
+
+15) PMKID attack / capture (clientless; crack with menu 13)
+
+16) Scan networks and save to CSV (monitor mode needed)
+
 0)  About
 
 00) Exit

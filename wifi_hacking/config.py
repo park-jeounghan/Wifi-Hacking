@@ -27,7 +27,7 @@ REQUIRED_TOOLS = [
 ]
 
 # Optional tools: used by newer features, warned about only when invoked.
-OPTIONAL_TOOLS = ["hashcat", "hcxpcapngtool"]
+OPTIONAL_TOOLS = ["hashcat", "hcxpcapngtool", "hcxdumptool"]
 
 ROCKYOU = "/usr/share/wordlists/rockyou.txt"
 
