@@ -54,6 +54,21 @@ class TestAirodumpCsv(unittest.TestCase):
         self.assertIn("no access points", report.format_ap_table([]))
 
 
+class TestPinList(unittest.TestCase):
+    def test_parses_digits_only(self):
+        text = "12345670\n# comment\n\nabcd\n7654321\n1234  trailing\n"
+        self.assertEqual(
+            report.parse_pin_list(text), ["12345670", "7654321"])
+
+    def test_strips_inline_comments_and_dedupes(self):
+        text = "11111111 # default\n11111111\n22222222\n"
+        self.assertEqual(
+            report.parse_pin_list(text), ["11111111", "22222222"])
+
+    def test_empty(self):
+        self.assertEqual(report.parse_pin_list(""), [])
+
+
 class TestLogSummary(unittest.TestCase):
     LINES = [
         "[2024-01-01 00:00:00] aircrack wordlist attempt on a.cap (wordlist w)",
@@ -109,7 +124,7 @@ class TestCharsets(unittest.TestCase):
 
 class TestMenu(unittest.TestCase):
     def test_expected_ids_present(self):
-        for key in [str(i) for i in range(0, 19)]:
+        for key in [str(i) for i in range(0, 21)]:
             self.assertIn(key, menu.MENU)
 
     def test_all_actions_callable(self):

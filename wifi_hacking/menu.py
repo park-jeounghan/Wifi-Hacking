@@ -27,6 +27,8 @@ MENU = {
     "16": actions.scan_and_save,
     "17": actions.show_scan_results,
     "18": actions.generate_report,
+    "19": actions.wps_pin_dictionary,
+    "20": actions.guided_attack,
     "0": actions.about,
 }
 
@@ -64,6 +66,8 @@ def banner(with_clear=True):
 (16) Scan networks and save to CSV (monitor mode needed)
 (17) Show scan results (parse an airodump CSV, sorted by signal)
 (18) Generate session report (summarise results.log)
+(19) WPS PIN dictionary attack (reaver, PIN list needed)
+(20) Guided attack (scan -> pick -> capture -> verify -> crack)
 
 (0)  About
 (00) Exit

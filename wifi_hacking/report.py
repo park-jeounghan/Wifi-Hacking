@@ -87,6 +87,24 @@ _LOG_CATEGORIES = [
 ]
 
 
+def parse_pin_list(text):
+    """Parse a WPS PIN list: one PIN per line, '#' comments and blanks ignored.
+
+    Keeps only all-digit tokens (typical WPS PINs are 4, 7 or 8 digits) and
+    drops duplicates while preserving order.
+    """
+    pins = []
+    seen = set()
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line or not line.isdigit():
+            continue
+        if line not in seen:
+            seen.add(line)
+            pins.append(line)
+    return pins
+
+
 def summarize_log(lines):
     """Aggregate results.log lines into counts and the cracked entries.
 

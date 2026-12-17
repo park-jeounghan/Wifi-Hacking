@@ -113,3 +113,5 @@ results.log
 *.csv
 *.kismet.*
 report.txt
+guided_scan*
+guided_handshake*

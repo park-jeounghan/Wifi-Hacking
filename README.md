@@ -57,6 +57,10 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 
 18) Generate session report (summarise results.log)
 
+19) WPS PIN dictionary attack (reaver, PIN list needed)
+
+20) Guided attack (scan -> pick -> capture -> verify -> crack)
+
 0)  About
 
 00) Exit
