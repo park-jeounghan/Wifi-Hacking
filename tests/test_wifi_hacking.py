@@ -69,6 +69,18 @@ class TestPinList(unittest.TestCase):
         self.assertEqual(report.parse_pin_list(""), [])
 
 
+class TestMacValidation(unittest.TestCase):
+    def test_valid(self):
+        self.assertTrue(report.is_valid_mac("aa:bb:cc:dd:ee:ff"))
+        self.assertTrue(report.is_valid_mac("00:11:22:33:44:55"))
+        self.assertTrue(report.is_valid_mac("  AA:BB:CC:DD:EE:FF  "))
+
+    def test_invalid(self):
+        for bad in ["aabbccddeeff", "aa:bb:cc:dd:ee", "gg:bb:cc:dd:ee:ff",
+                    "aa-bb-cc-dd-ee-ff", "", "aa:bb:cc:dd:ee:ff:00"]:
+            self.assertFalse(report.is_valid_mac(bad), bad)
+
+
 class TestLogSummary(unittest.TestCase):
     LINES = [
         "[2024-01-01 00:00:00] aircrack wordlist attempt on a.cap (wordlist w)",
@@ -124,7 +136,7 @@ class TestCharsets(unittest.TestCase):
 
 class TestMenu(unittest.TestCase):
     def test_expected_ids_present(self):
-        for key in [str(i) for i in range(0, 21)]:
+        for key in [str(i) for i in range(0, 22)]:
             self.assertIn(key, menu.MENU)
 
     def test_all_actions_callable(self):

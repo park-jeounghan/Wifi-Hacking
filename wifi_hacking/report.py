@@ -6,6 +6,14 @@ Kept separate from actions.py so they can be unit-tested directly.
 
 import csv
 import io
+import re
+
+_MAC_RE = re.compile(r"^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$")
+
+
+def is_valid_mac(value):
+    """Return True if value looks like aa:bb:cc:dd:ee:ff."""
+    return bool(_MAC_RE.match(value.strip()))
 
 
 def parse_airodump_csv(text):

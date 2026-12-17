@@ -584,6 +584,44 @@ def guided_attack():
     pause()
 
 
+def change_mac():
+    """Change the MAC address of an interface with macchanger."""
+    if not ensure_tools("macchanger"):
+        return
+    interface = ask_nonempty("\nEnter the interface (e.g. wlan0): ")
+    iface = shlex.quote(interface)
+    print("""
+1) Random MAC
+2) Specific MAC
+3) Restore permanent (hardware) MAC
+
+0) Back
+""")
+    choice = ask("Choose: ")
+    if choice == "1":
+        run("ifconfig {i} down && macchanger -r {i} && ifconfig {i} up"
+            .format(i=iface))
+        log_result("MAC randomised on %s" % interface)
+    elif choice == "2":
+        while True:
+            mac = ask_nonempty("Enter the new MAC (aa:bb:cc:dd:ee:ff): ")
+            if report.is_valid_mac(mac):
+                break
+            print(RED + "[!] Invalid MAC format." + RESET)
+        run("ifconfig {i} down && macchanger -m {m} {i} && ifconfig {i} up"
+            .format(i=iface, m=shlex.quote(mac)))
+        log_result("MAC set to %s on %s" % (mac, interface))
+    elif choice == "3":
+        run("ifconfig {i} down && macchanger -p {i} && ifconfig {i} up"
+            .format(i=iface))
+        log_result("MAC restored on %s" % interface)
+    elif choice == "0":
+        return
+    else:
+        print(RED + "Not found" + RESET)
+    pause()
+
+
 def about():
     clear()
     print("""

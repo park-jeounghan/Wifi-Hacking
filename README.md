@@ -61,6 +61,8 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 
 20) Guided attack (scan -> pick -> capture -> verify -> crack)
 
+21) Change MAC address (macchanger: random / set / restore)
+
 0)  About
 
 00) Exit

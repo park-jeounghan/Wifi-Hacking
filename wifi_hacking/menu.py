@@ -29,6 +29,7 @@ MENU = {
     "18": actions.generate_report,
     "19": actions.wps_pin_dictionary,
     "20": actions.guided_attack,
+    "21": actions.change_mac,
     "0": actions.about,
 }
 
@@ -68,6 +69,7 @@ def banner(with_clear=True):
 (18) Generate session report (summarise results.log)
 (19) WPS PIN dictionary attack (reaver, PIN list needed)
 (20) Guided attack (scan -> pick -> capture -> verify -> crack)
+(21) Change MAC address (macchanger: random / set / restore)
 
 (0)  About
 (00) Exit
