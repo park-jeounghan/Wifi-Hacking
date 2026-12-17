@@ -21,28 +21,54 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 
 
 ```bash 
-1)Start monitor mode
+1)  Start monitor mode
 
-2)Stop monitor mode
+2)  Stop monitor mode
 
-3)Scan Networks   
+3)  Scan Networks
 
-4)Getting Handshake
+4)  Getting Handshake (monitor mode needed)
 
-5)Create wordlist
+5)  Install Wireless tools
 
-6)Install Wireless tools                  
+6)  Crack Handshake with rockyou.txt (handshake needed)
 
-7)WPS Networks attacks 
+7)  Crack Handshake with wordlist (handshake needed)
 
-8)Scan for WPS Networks
+8)  Crack Handshake without wordlist (handshake, essid needed)
 
-9)Crack Handshake with rockyou.txt
+9)  Create wordlist
 
-10)Crack Handshake with wordlist
+10) WPS Networks attacks (bssid, monitor mode needed)
 
-11)Crack Handshake without wordlist
+11) Scan for WPS Networks
+
+12) Verify handshake capture (checks a .cap for a valid handshake)
+
+13) Crack Handshake with hashcat / GPU (fast; handshake needed)
+
+14) Deauth attack (monitor mode, bssid needed)
+
+15) PMKID attack / capture (clientless; crack with menu 13)
+
+16) Scan networks and save to CSV (monitor mode needed)
+
+17) Show scan results (parse an airodump CSV, sorted by signal)
+
+18) Generate session report (summarise results.log)
+
+19) WPS PIN dictionary attack (reaver, PIN list needed)
+
+20) Guided attack (scan -> pick -> capture -> verify -> crack)
+
+21) Change MAC address (macchanger: random / set / restore)
+
+0)  About
+
+00) Exit
 ```
+
+> Crack attempts and results are appended to `results.log`.
 
 ## Tested On :
 
@@ -64,6 +90,49 @@ No Need To Ask Wifi Password, HACK it..! This Cyber Security Tool, Will Hack For
 2) sudo git clone https://github.com/ankit0183/Wifi-Hacking
 3) cd Wifi-Hacking/
 4) sudo python3 Wifi-Hacking.py
+```
+
+## Usage
+
+The toolkit is organised as the `wifi_hacking` Python package. You can launch
+it either way:
+
+```bash
+sudo python3 Wifi-Hacking.py        # backward-compatible launcher
+sudo python3 -m wifi_hacking        # run the package directly
+```
+
+Command-line options:
+
+```bash
+--version          show the version and exit
+--check            check that required tools are installed, then exit
+-m, --menu ID      run a single menu item (e.g. -m 12) then exit
+--log PATH         write the results log to PATH (default: results.log)
+--no-root-check    skip the root-privilege warning at startup
+```
+
+### Project layout
+
+```
+Wifi-Hacking.py          backward-compatible launcher (shim)
+wifi_hacking/
+    __init__.py          package metadata / version
+    config.py            colors, tool lists, paths, charset tables
+    ui.py                input/output helpers, dependency & log helpers
+    actions.py           one function per menu action
+    menu.py              menu dispatch table, banner, interactive loop
+    report.py            pure CSV/log parsing and report formatting
+    cli.py               argparse entry point
+    __main__.py          enables `python -m wifi_hacking`
+tests/
+    test_wifi_hacking.py unit tests (stdlib unittest, no dependencies)
+```
+
+### Tests
+
+```bash
+python3 -m unittest discover -s tests -v
 ```
 
 ## Creator
