@@ -108,6 +108,14 @@ wifi_hacking/
     menu.py              menu dispatch table, banner, interactive loop
     cli.py               argparse entry point
     __main__.py          enables `python -m wifi_hacking`
+tests/
+    test_wifi_hacking.py unit tests (stdlib unittest, no dependencies)
+```
+
+### Tests
+
+```bash
+python3 -m unittest discover -s tests -v
 ```
 
 ## Creator
