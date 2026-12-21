@@ -43,6 +43,9 @@ CLI 옵션: `--version`, `--check`, `-m/--menu ID`, `--log PATH`, `--no-root-che
 python3 -m unittest discover -s tests -v
 ```
 
+테스트 가능 범위(어댑터 유무별), 샘플 `.cap` 크랙 검증 절차, 공격 시연 방법,
+외장 어댑터 추천은 [TESTING.md](TESTING.md) 참고.
+
 ## 메뉴 목록
 
 | # | 기능 | 주요 도구 |
